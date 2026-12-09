@@ -11,11 +11,11 @@ const projects = projectsMeta.filter((p) => p.image);
 const stack = [...new Set(projectsMeta.flatMap((p) => p.stack))];
 const liveCount = projectsMeta.filter((p) => p.link).length;
 // Índices de projectsMeta por capítulo: dados, instituições, pessoas.
-const CHAPTERS = [[0, 1, 2, 7], [3, 5, 6], [4, 8, 9, 10]];
+const CHAPTERS = [[0, 1, 2, 3, 8], [4, 6, 7], [5, 9, 10]];
 
 const cue = (key: string) => ({
-  cut: key.startsWith('ch') || key === 'montage' ? ('hit' as const) : key === 'intro' ? undefined : ('whoosh' as const),
-  type: key.startsWith('p') || key === 'intro' || key === 'outro' ? 7 : 0,
+  cut: key.startsWith('ch') || ['montage', 'rush', 'tag', 'made'].includes(key) ? ('hit' as const) : key === 'intro' || key === 'cold' ? undefined : ('whoosh' as const),
+  type: key === 'cold' ? 14 : key.startsWith('p') || key === 'intro' || key === 'outro' ? 7 : 0,
 });
 
 export default function Showreel() {
@@ -302,6 +302,114 @@ export default function Showreel() {
       },
     };
 
+    // Abertura a frio: um terminal escreve o comando e o filme "arranca" com um flash.
+    const cold: Scene = {
+      key: 'cold',
+      dur: 2.8,
+      draw: (s) => {
+        const cmd = '> mauro --build portfolio';
+        const typed = cmd.slice(0, Math.floor(seg(s, 0.2, 1.6) * cmd.length));
+        const ok = s > 1.85;
+        return (
+          <div className="absolute inset-0 grid place-items-center bg-black">
+            <p className="font-mono text-white" style={{ fontSize: z(3.2, 5.6) }}>
+              {typed}
+              <span className="ml-[0.2em] inline-block w-[0.55em] bg-white align-middle" style={{ height: '1em', opacity: Math.floor(s * 3) % 2 ? 1 : 0.15 }} />
+            </p>
+            {ok && (
+              <p className="absolute bottom-[22%] font-mono uppercase tracking-[0.4em] text-white/60" style={{ fontSize: z(1.2, 2.6), opacity: seg(s, 1.85, 2.1) }}>
+                ✓ build ok · {projects.length} {t('reel.nProjects')}
+              </p>
+            )}
+            <div className="pointer-events-none absolute inset-0 bg-white" style={{ opacity: seg(s, 2.45, 2.6) * (1 - seg(s, 2.6, 2.8)) }} />
+          </div>
+        );
+      },
+    };
+
+    // Manifesto: duas palavras gigantes a entrar de lados opostos, riscas a varrer o ecrã.
+    const made: Scene = {
+      key: 'made',
+      dur: 3.2,
+      draw: (s) => {
+        const a = out(seg(s, 0.1, 0.9));
+        const b = out(seg(s, 0.35, 1.15));
+        const exit = inOut(seg(s, 2.7, 3.2));
+        return (
+          <div className="absolute inset-0 overflow-hidden">
+            {[0, 1, 2, 3, 4, 5].map((k) => (
+              <div
+                key={k}
+                className="absolute left-0 h-[0.6cqw] bg-white/10"
+                style={{ top: `${14 + k * 14}%`, width: '100%', transform: `translateX(${(k % 2 ? -1 : 1) * (100 - seg(s, k * 0.08, 0.9 + k * 0.08) * 100)}%)` }}
+              />
+            ))}
+            <div className="absolute inset-0 flex flex-col justify-center px-[5cqw]" style={{ opacity: 1 - exit, transform: `scale(${1 + exit * 0.15})` }}>
+              <p className="font-bold uppercase leading-[0.85] tracking-[-0.06em] text-transparent [-webkit-text-stroke:2px_rgba(255,255,255,0.9)]" style={{ fontSize: z(15, 20), transform: `translateX(${(1 - a) * -60}cqw)` }}>
+                {t('reel.madeA')}
+              </p>
+              <p className="self-end text-right font-serif italic leading-[0.9]" style={{ fontSize: z(13, 17), transform: `translateX(${(1 - b) * 60}cqw)` }}>
+                {t('reel.madeB')}
+              </p>
+            </div>
+          </div>
+        );
+      },
+    };
+
+    // Corrida: cortes de 0,2 s com zoom de impacto e flash invertido, contador no canto.
+    const rushShots = projects.filter((p) => !p.screens);
+    const RUSH = 0.2;
+    const clampLocal = (v: number) => Math.min(1, Math.max(0, v));
+    const rush: Scene = {
+      key: 'rush',
+      dur: rushShots.length * RUSH + 0.6,
+      draw: (s) => {
+        const k = Math.min(rushShots.length - 1, Math.floor(s / RUSH));
+        const l = (s - k * RUSH) / RUSH;
+        const p = rushShots[k];
+        const invert = k % 3 === 2 && l < 0.35;
+        const word = [t('reel.w1'), t('reel.w2'), t('reel.w3')][k % 3];
+        return (
+          <div className="absolute inset-0 grid place-items-center overflow-hidden bg-black">
+            <img
+              src={p.image}
+              alt=""
+              className="block max-h-[78%] w-auto max-w-[86%] rounded-[0.8cqw]"
+              style={{ transform: `scale(${1.12 - out(clampLocal(l)) * 0.12}) rotate(${(k % 2 ? 1 : -1) * 1.2}deg)`, filter: invert ? 'invert(1) grayscale(1)' : 'none' }}
+            />
+            <p className="absolute left-[4cqw] top-[4cqw] font-bold tabular-nums leading-none tracking-[-0.06em] text-white" style={{ fontSize: z(9, 16), mixBlendMode: 'difference' }}>
+              {pad(k + 1)}
+            </p>
+            <p className="absolute bottom-[5cqw] right-[4cqw] font-bold uppercase leading-none tracking-[-0.05em] text-white" style={{ fontSize: z(7, 11), mixBlendMode: 'difference' }}>
+              {word}
+            </p>
+          </div>
+        );
+      },
+    };
+
+    // Assinatura antes do fim: palavras a cair com impacto e tremor.
+    const tag: Scene = {
+      key: 'tag',
+      dur: 2.6,
+      draw: (s) => {
+        const slam = (at: number) => {
+          const q = seg(s, at, at + 0.18);
+          const shake = s > at + 0.18 && s < at + 0.4 ? Math.sin(s * 120) * 0.6 : 0;
+          return { opacity: q, transform: `scale(${3 - q * 2}) translateX(${shake}cqw)` };
+        };
+        return (
+          <div className="absolute inset-0 grid place-items-center bg-white text-black">
+            <div className="text-center leading-[0.86] tracking-[-0.07em]">
+              <p className="font-bold uppercase" style={{ fontSize: z(12, 15), ...slam(0.15) }}>{t('reel.tagA')}</p>
+              <p className="font-serif italic" style={{ fontSize: z(12, 15), ...slam(0.75) }}>{t('reel.tagB')}</p>
+            </div>
+          </div>
+        );
+      },
+    };
+
     const outro: Scene = {
       key: 'outro',
       dur: 5.2,
@@ -320,7 +428,7 @@ export default function Showreel() {
       ),
     };
 
-    return [intro, stats, tech, ...shots, montage, outro];
+    return [cold, intro, stats, tech, made, ...shots, rush, montage, tag, outro];
   }, [t, wide]);
 
   return (

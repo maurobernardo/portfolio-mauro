@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Code2, Store, Trophy, Award, ImagePlus } from 'lucide-react';
+import { Code2, Store, Trophy, Award, ImagePlus, Presentation } from 'lucide-react';
 import { Mic, X, ChevronLeft, ChevronRight, Maximize2 } from '../components/icons';
 import SectionHeader from '../components/SectionHeader';
 import SectionPattern from '../components/SectionPattern';
@@ -7,7 +7,7 @@ import { prefersReducedMotion } from '../lib/hooks';
 import { lockScroll } from '../lib/scroll';
 import { useLanguage } from '../contexts/LanguageContext';
 
-export type HighlightType = 'hackathon' | 'talk' | 'fair' | 'award' | 'certificate';
+export type HighlightType = 'hackathon' | 'talk' | 'fair' | 'award' | 'certificate' | 'pitch';
 type FilterKey = 'all' | HighlightType;
 
 export const TYPE_ICONS:Record<HighlightType, React.ElementType> = {
@@ -16,9 +16,10 @@ export const TYPE_ICONS:Record<HighlightType, React.ElementType> = {
   fair: Store,
   award: Trophy,
   certificate: Award,
+  pitch: Presentation,
 };
 
-const FILTERS: FilterKey[] = ['all', 'hackathon', 'talk', 'fair', 'award', 'certificate'];
+const FILTERS: FilterKey[] = ['all', 'pitch', 'hackathon', 'talk', 'fair', 'award', 'certificate'];
 
 // A ordem define os índices das chaves de tradução `highlights.N.*`.
 export const highlightsData:{ type: HighlightType; photos: string[] }[] = [
@@ -27,6 +28,8 @@ export const highlightsData:{ type: HighlightType; photos: string[] }[] = [
   { type: 'fair', photos: ['/highlights/feira/1.webp', '/highlights/feira/2.webp', '/highlights/feira/3.webp', '/highlights/feira/4.webp'] },
   { type: 'award', photos: ['/highlights/award/1.webp', '/highlights/award/2.webp', '/highlights/award/3.webp', '/highlights/award/4.webp', '/highlights/award/5.webp'] },
   { type: 'certificate', photos: ['/highlights/certificate/1.webp', '/highlights/certificate/2.webp', '/highlights/certificate/3.webp'] },
+  { type: 'pitch', photos: ['/highlights/dpap/2.webp', '/highlights/dpap/1.webp', '/highlights/dpap/3.webp', '/highlights/dpap/4.webp', '/highlights/dpap/5.webp'] },
+  { type: 'pitch', photos: ['/highlights/ade/3.webp', '/highlights/ade/4.webp', '/highlights/ade/1.webp', '/highlights/ade/2.webp'] },
 ];
 
 const ROTATE_MS = 3000;

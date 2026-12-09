@@ -31,6 +31,7 @@ const host = (url?: string) => (url ? new URL(url).host.replace(/^www\./, '') : 
 const dataportal = projectsMeta[0];
 const terraWeb = projectsMeta[1];
 const terraApp = projectsMeta[2];
+const extensao = projectsMeta[3];
 
 /** Troca de ecrã automática (galeria do telemóvel). */
 function useCycle(length: number, ms = 2600) {
@@ -135,7 +136,7 @@ export default function Projects() {
         </Reveal>
 
         {/* Projetos principais */}
-        {(match(dataportal) || match(terraWeb) || match(terraApp)) && (
+        {(match(dataportal) || match(terraWeb) || match(terraApp) || match(extensao)) && (
           <div className="mb-20">
             <Reveal>
               <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-foreground/10 pb-4">
@@ -150,8 +151,9 @@ export default function Projects() {
               </div>
             </Reveal>
             <div className="grid gap-6">
-              {match(dataportal) && <DataPortalCard onCase={setCaseStudy} />}
+              {match(dataportal) && <FeatureCard p={dataportal} titleA="DataPortal" titleB="Data4Moz" onCase={setCaseStudy} />}
               {(match(terraWeb) || match(terraApp)) && <TerraCard onCase={setCaseStudy} />}
+              {match(extensao) && <FeatureCard p={extensao} titleA={t('projects.extA')} titleB={t('projects.extB')} flip onCase={setCaseStudy} />}
             </div>
           </div>
         )}
@@ -207,17 +209,16 @@ export default function Projects() {
   );
 }
 
-/** Cartão grande do DataPortal. */
-function DataPortalCard({ onCase }: { onCase: (p: ProjectMeta) => void }) {
+/** Cartão grande de um projeto principal (DataPortal, Extensão). flip = imagem à esquerda. */
+function FeatureCard({ p, titleA, titleB, flip = false, onCase }: { p: ProjectMeta; titleA: string; titleB: string; flip?: boolean; onCase: (p: ProjectMeta) => void }) {
   const { t } = useLanguage();
-  const p = dataportal;
   return (
     <Reveal>
-      <article className="group relative grid overflow-hidden rounded-[32px] border border-foreground/10 bg-card lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
-        <div className="flex flex-col p-7 sm:p-10">
+      <article className={`group relative grid overflow-hidden rounded-[32px] border border-foreground/10 bg-card ${flip ? 'lg:grid-cols-[minmax(0,8fr)_minmax(0,4fr)]' : 'lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]'}`}>
+        <div className={`flex flex-col p-7 sm:p-10 ${flip ? 'lg:order-2' : ''}`}>
           <p className="mz-tag">{pad(num(p))} · {t(`${pk(p)}.category`)}</p>
           <h3 className="mt-4 text-4xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-5xl">
-            DataPortal <span className="font-serif font-normal italic text-muted-foreground">Data4Moz</span>
+            {titleA} <span className="font-serif font-normal italic text-muted-foreground">{titleB}</span>
           </h3>
           <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">{t(`${pk(p)}.description`)}</p>
           <div className="mt-6">
@@ -232,8 +233,8 @@ function DataPortalCard({ onCase }: { onCase: (p: ProjectMeta) => void }) {
             </button>
           </div>
         </div>
-        <div className="relative flex items-center overflow-hidden bg-secondary p-4 sm:p-6">
-          <span className="pointer-events-none absolute -right-4 -top-6 select-none text-[clamp(120px,18vw,240px)] font-bold leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1.5px_hsl(var(--foreground)/0.08)]">01</span>
+        <div className={`relative flex items-center overflow-hidden bg-secondary p-4 sm:p-6 ${flip ? 'lg:order-1' : ''}`}>
+          <span className={`pointer-events-none absolute -top-6 select-none text-[clamp(120px,18vw,240px)] font-bold leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1.5px_hsl(var(--foreground)/0.08)] ${flip ? '-left-4' : '-right-4'}`}>{pad(num(p))}</span>
           <BrowserFrame
             src={p.image!}
             alt={t(`${pk(p)}.title`)}

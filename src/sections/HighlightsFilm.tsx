@@ -321,7 +321,7 @@ export default function HighlightsFilm() {
     };
 
     const make = { polaroid, magazine, strip };
-    return [intro, ...highlightsData.flatMap((h, i) => [timeline(i), make[LAYOUT[h.type]](i)]), outro];
+    return [intro, ...highlightsData.flatMap((h, i) => [timeline(i), make[i === 5 ? 'strip' : i === 6 ? 'magazine' : LAYOUT[h.type]](i)]), outro];
   }, [t, wide]);
 
   return (

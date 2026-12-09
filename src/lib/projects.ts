@@ -23,6 +23,7 @@ export const projectsMeta: ProjectMeta[] = [
   { tk: 0, stack: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'PostgreSQL'], link: 'https://dataportal.co.mz/', image: '/Data.webp', filter: 'fullstack', status: 'live', caseStudy: true, flagship: true },
   { tk: 9, stack: ['Next.js', 'Tailwind CSS', 'PostgreSQL', 'PostGIS', 'Node.js', 'Python'], link: 'https://terramoz.com/', image: '/terra.webp', filter: 'fullstack', status: 'live', caseStudy: true, flagship: true },
   { tk: 10, stack: ['React Native', 'Tailwind CSS', 'Node.js', 'Python', 'PostGIS'], link: 'https://terramoz.com/', image: TERRA_SCREENS[0], screens: TERRA_SCREENS, filter: 'mobile', status: 'live', caseStudy: true, flagship: true },
+  { tk: 11, stack: ['Next.js', 'Tailwind CSS', 'PostgreSQL'], link: 'https://extensao.terramoz.com/', image: '/extensao.webp', filter: 'fullstack', status: 'live', caseStudy: true, flagship: true },
   { tk: 1, stack: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS'], link: 'https://agro-tech-mozambique.vercel.app/', image: '/Agro.webp', filter: 'web', status: 'live', caseStudy: true },
   { tk: 2, stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], link: 'https://antonio-inguane.vercel.app/', image: '/Antonio.webp', filter: 'web', status: 'live', caseStudy: true },
   { tk: 3, stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], link: 'https://ancapa-global.vercel.app/', image: '/ancapa.webp', filter: 'web', status: 'live', caseStudy: true },
@@ -30,7 +31,6 @@ export const projectsMeta: ProjectMeta[] = [
   { tk: 5, stack: ['React', 'TypeScript', 'Tailwind CSS'], image: '/metri.webp', filter: 'web', status: 'live' },
   { tk: 6, stack: ['Next.js', 'TypeScript', 'Tailwind CSS'], link: 'https://deyril-marlon.vercel.app/', image: '/Deyril.webp', filter: 'web', status: 'live' },
   { tk: 7, stack: ['Next.js', 'Tailwind CSS'], link: 'https://paulo-macamo.vercel.app/', image: '/paulo.webp', filter: 'web', status: 'live', caseStudy: true },
-  { tk: 8, stack: ['React'], link: 'https://michel-domingos.vercel.app/', image: '/michel.webp', filter: 'web', status: 'live', caseStudy: true },
 ];
 
 /** Prefixo das chaves de tradução de um projeto. */
