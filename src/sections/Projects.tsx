@@ -4,7 +4,7 @@ import { Github, ExternalLink, X, Plus, ChevronLeft, ChevronRight, ChevronDown, 
 import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
 import SectionPattern from '../components/SectionPattern';
-import { FilterKey, ProjectMeta, StatusKey, iconMap, pk, projectsMeta } from '../lib/projects';
+import { FilterKey, ProjectMeta, StatusKey, iconMap, pk, projectsMeta, shotsOf } from '../lib/projects';
 import { lockScroll } from '../lib/scroll';
 import { useLanguage } from '../contexts/LanguageContext';
 
@@ -32,6 +32,7 @@ const dataportal = projectsMeta[0];
 const terraWeb = projectsMeta[1];
 const terraApp = projectsMeta[2];
 const extensao = projectsMeta[3];
+const futsummer = projectsMeta[4];
 
 /** Troca de ecrã automática (galeria do telemóvel). */
 function useCycle(length: number, ms = 2600) {
@@ -44,7 +45,9 @@ function useCycle(length: number, ms = 2600) {
   return [i, setI] as const;
 }
 
-function BrowserFrame({ src, alt, url, className = '' }: { src: string; alt: string; url?: string; className?: string }) {
+function BrowserFrame({ src, images, alt, url, className = '' }: { src: string; images?: string[]; alt: string; url?: string; className?: string }) {
+  const list = images && images.length > 1 ? images : [src];
+  const [i, setI] = useCycle(list.length, 3200);
   return (
     <div className={`overflow-hidden rounded-[18px] border border-foreground/15 bg-card shadow-[0_40px_90px_-40px_rgba(0,0,0,0.55)] ${className}`}>
       <div className="flex items-center gap-1.5 border-b border-foreground/10 px-4 py-2.5">
@@ -53,7 +56,36 @@ function BrowserFrame({ src, alt, url, className = '' }: { src: string; alt: str
         ))}
         <span className="mx-auto max-w-[60%] truncate rounded-full bg-secondary px-3 py-0.5 font-mono text-[10px] text-muted-foreground">{host(url)}</span>
       </div>
-      <img loading="lazy" decoding="async" src={src} alt={alt} className="block h-auto w-full" />
+      {/* Várias capturas: trocam com fade; a primeira define a altura */}
+      <div className="relative">
+        {list.map((img, k) => (
+          <img
+            key={img}
+            loading="lazy"
+            decoding="async"
+            src={img}
+            alt={k === 0 ? alt : ''}
+            className={`block h-auto w-full transition-opacity duration-700 ${k === 0 ? '' : 'absolute inset-0 h-full object-cover object-top'}`}
+            style={{ opacity: k === i ? 1 : 0 }}
+          />
+        ))}
+        {list.length > 1 && (
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-background/80 px-2.5 py-1.5 backdrop-blur-sm">
+            {list.map((img, k) => (
+              <button
+                key={img}
+                type="button"
+                aria-label={`${alt} ${k + 1}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setI(k);
+                }}
+                className={`h-1.5 rounded-full transition-all duration-500 ${k === i ? 'w-5 bg-foreground' : 'w-1.5 bg-foreground/30'}`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -136,7 +168,7 @@ export default function Projects() {
         </Reveal>
 
         {/* Projetos principais */}
-        {(match(dataportal) || match(terraWeb) || match(terraApp) || match(extensao)) && (
+        {(match(dataportal) || match(terraWeb) || match(terraApp) || match(extensao) || match(futsummer)) && (
           <div className="mb-20">
             <Reveal>
               <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-foreground/10 pb-4">
@@ -154,6 +186,7 @@ export default function Projects() {
               {match(dataportal) && <FeatureCard p={dataportal} titleA="DataPortal" titleB="Data4Moz" onCase={setCaseStudy} />}
               {(match(terraWeb) || match(terraApp)) && <TerraCard onCase={setCaseStudy} />}
               {match(extensao) && <FeatureCard p={extensao} titleA={t('projects.extA')} titleB={t('projects.extB')} flip onCase={setCaseStudy} />}
+              {match(futsummer) && <FeatureCard p={futsummer} titleA="FutSummer" titleB={t('projects.futB')} onCase={setCaseStudy} />}
             </div>
           </div>
         )}
@@ -237,6 +270,7 @@ function FeatureCard({ p, titleA, titleB, flip = false, onCase }: { p: ProjectMe
           <span className={`pointer-events-none absolute -top-6 select-none text-[clamp(120px,18vw,240px)] font-bold leading-none tracking-[-0.08em] text-transparent [-webkit-text-stroke:1.5px_hsl(var(--foreground)/0.08)] ${flip ? '-left-4' : '-right-4'}`}>{pad(num(p))}</span>
           <BrowserFrame
             src={p.image!}
+            images={shotsOf(p)}
             alt={t(`${pk(p)}.title`)}
             url={p.link}
             className="relative w-full transition-transform duration-[1200ms] group-hover:-translate-y-1.5 group-hover:scale-[1.01]"
@@ -268,7 +302,7 @@ function TerraCard({ onCase }: { onCase: (p: ProjectMeta) => void }) {
           </span>
           {/* Web e telemóvel juntos: o telemóvel sobrepõe-se ao canto do browser */}
           <div className="relative mr-[14%]">
-            <BrowserFrame src={terraWeb.image!} alt={t(`${pk(terraWeb)}.title`)} url={terraWeb.link} />
+            <BrowserFrame src={terraWeb.image!} images={shotsOf(terraWeb)} alt={t(`${pk(terraWeb)}.title`)} url={terraWeb.link} />
             <PhoneFrame screens={screens} index={i} className="absolute -bottom-[22%] -right-[18%] w-[34%] max-w-[210px] rotate-[4deg]" />
           </div>
           <p className="absolute bottom-6 left-5 max-w-[52%] font-mono text-[10px] uppercase leading-relaxed tracking-[0.2em] text-muted-foreground sm:left-10 lg:bottom-10">
@@ -506,7 +540,7 @@ function CaseStudyModal({ project, onClose, onNav }: { project: ProjectMeta; onC
               </div>
             </>
           ) : (
-            project.image && <BrowserFrame src={project.image} alt={title} url={project.link} className="relative w-full" />
+            project.image && <BrowserFrame src={project.image} images={shotsOf(project)} alt={title} url={project.link} className="relative w-full" />
           )}
           <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider backdrop-blur-sm">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-foreground" />

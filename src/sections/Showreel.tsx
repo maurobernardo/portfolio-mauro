@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { RotateCcw } from '../components/icons';
 import { useLanguage } from '../contexts/LanguageContext';
-import { iconMap, pk, projectsMeta } from '../lib/projects';
+import { iconMap, pk, projectsMeta, shotsOf } from '../lib/projects';
 import { scrollToTarget } from '../lib/scroll';
 import Reveal from '../components/Reveal';
 import { SectionTag } from '../components/SectionHeader';
@@ -11,7 +11,7 @@ const projects = projectsMeta.filter((p) => p.image);
 const stack = [...new Set(projectsMeta.flatMap((p) => p.stack))];
 const liveCount = projectsMeta.filter((p) => p.link).length;
 // Índices de projectsMeta por capítulo: dados, instituições, pessoas.
-const CHAPTERS = [[0, 1, 2, 3, 8], [4, 6, 7], [5, 9, 10]];
+const CHAPTERS = [[0, 1, 2, 3, 9], [4, 5, 7, 8], [6, 10, 11]];
 
 const cue = (key: string) => ({
   cut: key.startsWith('ch') || ['montage', 'rush', 'tag', 'made'].includes(key) ? ('hit' as const) : key === 'intro' || key === 'cold' ? undefined : ('whoosh' as const),
@@ -228,7 +228,7 @@ export default function Showreel() {
                     ))}
                     <span className="mx-auto rounded-full bg-white/[0.07] px-[2cqw] py-[0.3cqw] font-mono text-white/60" style={{ fontSize: z(0.95, 2) }}>{host}</span>
                   </div>
-                  <img src={p.image} alt="" className="block w-full" />
+                  <img src={shotsOf(p)[Math.min(shotsOf(p).length - 1, Math.floor(seg(s, 0.9, 3.1) * shotsOf(p).length))]} alt="" className="block w-full" />
                   <div
                     className="pointer-events-none absolute inset-0"
                     style={{ background: `linear-gradient(105deg, transparent ${glare * 140 - 40}%, rgba(255,255,255,0.18) ${glare * 140 - 25}%, transparent ${glare * 140 - 10}%)` }}
@@ -358,7 +358,7 @@ export default function Showreel() {
     };
 
     // Corrida: cortes de 0,2 s com zoom de impacto e flash invertido, contador no canto.
-    const rushShots = projects.filter((p) => !p.screens);
+    const rushShots = projects.filter((p) => !p.screens).flatMap((p) => shotsOf(p).map((image) => ({ ...p, image })));
     const RUSH = 0.2;
     const clampLocal = (v: number) => Math.min(1, Math.max(0, v));
     const rush: Scene = {
