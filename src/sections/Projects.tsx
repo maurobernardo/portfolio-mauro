@@ -70,7 +70,7 @@ function BrowserFrame({ src, images, alt, url, className = '' }: { src: string; 
           />
         ))}
         {list.length > 1 && (
-          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-background/80 px-2.5 py-1.5 backdrop-blur-sm">
+          <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 rounded-full bg-background/80 px-2.5 py-1.5">
             {list.map((img, k) => (
               <button
                 key={img}
@@ -542,7 +542,7 @@ function CaseStudyModal({ project, onClose, onNav }: { project: ProjectMeta; onC
           ) : (
             project.image && <BrowserFrame src={project.image} images={shotsOf(project)} alt={title} url={project.link} className="relative w-full" />
           )}
-          <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider backdrop-blur-sm">
+          <span className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-foreground" />
             {t(STATUS_KEYS[project.status])}
           </span>

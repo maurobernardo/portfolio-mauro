@@ -141,21 +141,14 @@ export default function Highlights() {
       const outer = outerRef.current;
       const track = trackRef.current;
       if (!outer || !track) return;
+      const box = outer.getBoundingClientRect();
+      if (box.bottom < 0 || box.top > window.innerHeight) return;
       const span = outer.offsetHeight - window.innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -outer.getBoundingClientRect().top / span)) : 0;
+      const p = span > 0 ? Math.min(1, Math.max(0, -box.top / span)) : 0;
       track.style.transform = `translate3d(${-p * travel}px,0,0)`;
       if (barRef.current) barRef.current.style.transform = `scaleX(${p})`;
-      const mid = window.innerWidth / 2;
-      let best = 0;
-      let bestD = Infinity;
-      Array.from(track.children).forEach((c, i) => {
-        const r = (c as HTMLElement).getBoundingClientRect();
-        const d = Math.abs(r.left + r.width / 2 - mid);
-        if (d < bestD) {
-          bestD = d;
-          best = i;
-        }
-      });
+      // Cartão ativo calculado pelo progresso (sem getBoundingClientRect de cada cartão a cada frame).
+      const best = Math.round(p * Math.max(0, track.children.length - 2));
       setActiveCard(best);
     };
     const onScroll = () => {
@@ -332,7 +325,7 @@ function HighlightCard({
       <div className={`relative flex-shrink-0 overflow-hidden ${pinned ? 'm-3 w-[42%] rounded-[20px]' : 'm-3 aspect-[4/3] rounded-[20px]'}`}>
         <PhotoStack photos={data.photos} index={photoIndex} className="h-full w-full transition-transform duration-[1200ms] group-hover:scale-[1.05]" />
         <StoryProgress count={data.photos.length} activeIndex={photoIndex} cardKey={`card-${index}`} />
-        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-foreground backdrop-blur-sm transition-colors duration-500 group-hover:bg-foreground group-hover:text-background">
+        <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider text-foreground transition-colors duration-500 group-hover:bg-foreground group-hover:text-background">
           <Maximize2 size={11} />
           {t('highlights.viewDetails')}
         </span>
@@ -452,7 +445,7 @@ function HighlightModal({
               <PhotoStack photos={data.photos} index={photoIndex} fit="contain" className="h-full w-full" />
             </div>
             <StoryProgress count={count} activeIndex={photoIndex} cardKey={`modal-${index}`} />
-            <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider backdrop-blur-sm">
+            <span className="absolute bottom-3 left-3 rounded-full bg-background/90 px-3 py-1.5 font-mono text-[10px] uppercase tracking-wider">
               {String(photoIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
             </span>
             {count > 1 && (

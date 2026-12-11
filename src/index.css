@@ -164,3 +164,6 @@
 @keyframes mz-photo-in { from { transform: scale(1.5) rotate(-8deg); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mz-enter * { animation: none !important; } }
 @keyframes mz-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Secções fora do ecrã não são desenhadas até se aproximarem (sem sticky lá dentro). */
+#certificados, #experiencia, #contato, footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }

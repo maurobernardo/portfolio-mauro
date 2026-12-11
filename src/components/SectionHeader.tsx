@@ -3,7 +3,7 @@ import Reveal from './Reveal';
 /** Etiqueta de secção: cartão arredondado com ponto, como a do hero. Sem travessões. */
 export function SectionTag({ no, children }: { no?: string; children: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5 rounded-full border border-foreground/15 bg-card/60 px-5 py-2.5 font-mono text-[13px] font-medium uppercase tracking-[0.2em] text-muted-foreground backdrop-blur-sm">
+    <span className="inline-flex items-center gap-2.5 rounded-full border border-foreground/15 bg-card px-5 py-2.5 font-mono text-[13px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
       <span className="h-2 w-2 rounded-full bg-foreground" aria-hidden="true" />
       {no && <span className="tabular-nums text-foreground">{no}</span>}
       {children}

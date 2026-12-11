@@ -7,7 +7,7 @@ let lenis: Lenis | null = null;
 export function scrollToTarget(hash: string) {
   const el = document.querySelector(hash);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -8, duration: 1.2 });
+  if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -8, duration: 0.8 });
   else el.scrollIntoView({ behavior: 'auto' });
 }
 
@@ -32,7 +32,7 @@ export function useSmoothScroll() {
 
     let raf = 0;
     if (!prefersReducedMotion()) {
-      lenis = new Lenis({ lerp: 0.1 });
+      lenis = new Lenis({ lerp: 0.16 });
       const loop = (t: number) => {
         lenis?.raf(t);
         raf = requestAnimationFrame(loop);

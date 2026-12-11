@@ -4,6 +4,7 @@ import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 import Navbar from './components/Navbar';
 const Chatbot = lazy(() => import('./components/Chatbot'));
 import Splash from './components/Splash';
+import { PagePattern } from './components/SectionPattern';
 import Hero from './sections/Hero';
 import About from './sections/About';
 import Skills from './sections/Skills';
@@ -39,6 +40,7 @@ function App() {
     <LanguageProvider>
       <div className="min-h-screen bg-background text-foreground">
         <Splash />
+        <PagePattern />
         <SkipLink />
         <Navbar />
         <main id="conteudo">

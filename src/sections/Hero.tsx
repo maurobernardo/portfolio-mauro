@@ -50,7 +50,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto w-full max-w-[1320px] px-[var(--gutter)] lg:flex lg:min-h-[100svh] lg:items-center lg:py-28">
         <div className="text-center lg:max-w-[54%] lg:text-left">
           <Reveal>
-            <span className="mz-tag inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-card/60 px-4 py-2 backdrop-blur-sm">
+            <span className="mz-tag inline-flex items-center gap-2 rounded-full border border-foreground/15 bg-card px-4 py-2">
               <span className="h-1.5 w-1.5 rounded-full bg-foreground" />
               {t('hero.welcome')}
             </span>

@@ -35,7 +35,8 @@ export function useScrollProgress(ref: RefObject<HTMLElement>, anchor = 0.6) {
       if (!el) return;
       const r = el.getBoundingClientRect();
       const v = (window.innerHeight * anchor - r.top) / r.height;
-      setP(Math.min(1, Math.max(0, v)));
+      // Arredondado: o React ignora valores iguais, por isso deixa de re-renderizar a cada pixel.
+      setP(Math.round(Math.min(1, Math.max(0, v)) * 200) / 200);
     };
     const onScroll = () => {
       cancelAnimationFrame(raf);
