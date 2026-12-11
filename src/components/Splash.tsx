@@ -19,17 +19,7 @@ const SECTIONS = ['eyebrow.about', 'eyebrow.skills', 'eyebrow.projects', 'eyebro
 
 export default function Splash() {
   const { t } = useLanguage();
-  const [phase, setPhase] = useState<'in' | 'out' | 'iris' | 'done'>(() => {
-    // Uma vez por sessão: ao recarregar ou voltar, o site abre logo.
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem('mz-splash') === '1';
-      sessionStorage.setItem('mz-splash', '1');
-    } catch {
-      /* sem storage: mostra */
-    }
-    return prefersReducedMotion() || seen ? 'done' : 'in';
-  });
+  const [phase, setPhase] = useState<'in' | 'out' | 'iris' | 'done'>(() => (prefersReducedMotion() ? 'done' : 'in'));
   const [count, setCount] = useState(0);
 
   useEffect(() => {
